@@ -278,20 +278,41 @@ app.put("/api/events/:id", requireAdmin, async (req, res) => {
     }
 });
 
-// Admin deletes an event and its registrations.
+// Delete an event (Admin only)
 app.delete("/api/events/:id", requireAdmin, async (req, res) => {
     try {
-        if (!mongoose.isValidObjectId(req.params.id)) {
-            return res.status(400).json({ message: "Invalid event ID." });
+        const eventId = req.params.id;
+
+        // Check whether anyone has registered for this event
+        const registrationCount = await Registration.countDocuments({
+            event: eventId
+        });
+
+        // Prevent deletion if at least one registration exists
+        if (registrationCount > 0) {
+            return res.status(409).json({
+                message: "This event cannot be deleted because users have already registered."
+            });
         }
 
-        const event = await Event.findByIdAndDelete(req.params.id);
-        if (!event) return res.status(404).json({ message: "Event not found." });
+        // Delete the event if there are no registrations
+        const deletedEvent = await Event.findByIdAndDelete(eventId);
 
-        await Registration.deleteMany({ event: event._id });
-        res.json({ message: "Event and its registrations deleted." });
+        if (!deletedEvent) {
+            return res.status(404).json({
+                message: "Event not found."
+            });
+        }
+
+        res.json({
+            message: "Event deleted successfully."
+        });
+
     } catch (error) {
-        res.status(500).json({ message: "Could not delete event." });
+        console.error("Event deletion error:", error);
+        res.status(500).json({
+            message: "Failed to delete event."
+        });
     }
 });
 
