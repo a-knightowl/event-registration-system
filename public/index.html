@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Event Registration System</h1>
+        <div id="accountArea">
+            <span id="welcome"></span>
+            <button id="logoutBtn" class="hidden">Logout</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="authSection" class="panel">
+            <h2>Account</h2>
+            <div class="auth-grid">
+                <form id="registerForm">
+                    <h3>Create account</h3>
+                    <label>Name <input name="name" required maxlength="60"></label>
+                    <label>Email <input name="email" type="email" required></label>
+                    <label>Password <input name="password" type="password" minlength="8" required></label>
+                    <button type="submit">Register</button>
+                </form>
+
+                <form id="loginForm">
+                    <h3>Login</h3>
+                    <label>Email <input name="email" type="email" required></label>
+                    <label>Password <input name="password" type="password" required></label>
+                    <button type="submit">Login</button>
+                </form>
+            </div>
+        </section>
+
+        <p id="message" role="status"></p>
+
+        <section id="adminSection" class="panel hidden">
+            <h2>Admin: Manage events</h2>
+            <form id="eventForm">
+                <input type="hidden" name="eventId">
+                <label>Event title <input name="title" maxlength="100" required></label>
+                <label>Date <input name="date" type="datetime-local" required></label>
+                <label>Venue <input name="venue" maxlength="150" required></label>
+                <label>Seat limit <input name="seatLimit" type="number" min="1" max="100000" required></label>
+                <button type="submit" id="saveEventBtn">Add event</button>
+                <button type="button" id="clearEventBtn" class="secondary">Clear</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Available events</h2>
+            <div id="events" class="event-grid"></div>
+        </section>
+
+        <section id="mySection" class="panel hidden">
+            <h2>My registrations</h2>
+            <div id="myRegistrations"></div>
+        </section>
+    </main>
+
+    <footer>Event Registration System · Web Programming Assignment</footer>
+    <script src="app.js"></script>
+</body>
+</html>
